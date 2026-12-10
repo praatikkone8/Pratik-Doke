@@ -1,53 +1,46 @@
-/*To write a C program to calculate the area of a triangle by implementing four types of user-defined functions:
- (a) no arguments and no return value,
-  (b) arguments but no return value,
-  (c) no arguments but returns a value, and
-  (d) arguments and returns a value */
+/*To write a C program to accept two strings and perform operations using inbuilt functions: copying one string
+into another, reversing a string, finding the length of a string, comparing two strings, and concatenating one
+string to another. */
 
-#include<stdio.h>
-
-float base, height;
-void areaNoArgNoReturn()
-{
-    printf("\n[No Arguments, No Return Value]\n");
-    printf("Enter base and height: ");
-    scanf("%f %f", &base, &height);
-    float area = 0.5 * base * height;
-    printf("Area of triangle = %.2f\n", area);
-}
-
-void areaArgNoReturn(float b, float h)
-{
-    printf("\n[Arguments, No Return Value]\n");
-    float area = 0.5 * b * h;
-    printf("Area of triangle = %.2f\n", area);
-}
-
-float areaNoArgReturn()
-{
-    return 0.5 * base * height;
-}
-
-float areaArgReturn(float b, float h)
-{
-    return 0.5 * b * h;
-}
+#include <stdio.h>
+#include <string.h>
 int main()
 {
-    float b, h, area;
-    
-    areaNoArgNoReturn();
-    
-    printf("\nEnter base and height: ");
-    scanf("%f %f", &b, &h);
-    areaArgNoReturn(b, h);
-    
-    area = areaNoArgReturn();
-    printf("\n[No Arguments, Returns a Value]\n");
-    printf("Area of triangle (using stored base and height) = %.2f\n", area);
-    
-    area = areaArgReturn(b, h);
-    printf("\n[Arguments, Returns a Value]\n");
-    printf("Area of triangle = %.2f\n", area);
-    return 0;
+    char str1[100], str2[100], copyStr[100];
+    int result, i, len;
+    char temp;
+    printf("Enter first string: ");
+    scanf("%s", str1);
+    printf("Enter second string: ");
+    scanf("%s", str2);
+
+    // 1. Copy one string into another
+    strcpy(copyStr, str1);
+    printf("\nCopied string       : %s\n", copyStr);
+    // 2. Reverse the string (portable in-place reversal)
+    len = strlen(str1);
+    char reversed[100];
+    strcpy(reversed, str1);
+    for (i = 0; i < len / 2; i++)
+    {
+        temp = reversed[i];
+        reversed[i] = reversed[len - 1 - i];
+        reversed[len - 1 - i] = temp;
+    }
+    printf("Reversed string     : %s\n", reversed);
+    // 3. Length of the string
+printf("Length of str1  : %d\n", len); 
+// 4. Compare two strings 
+result = strcmp(str1, str2); 
+if (result == 0) {
+        printf("Comparison result   : str1 and str2 are equal\n"); 
+} else if (result < 0) {
+        printf("Comparison result   : str1 is less than str2\n"); 
+} else {
+        printf("Comparison result   : str1 is greater than str2\n"); 
+} 
+// 5. Concatenate str2 to str1 
+strcat(str1, str2); 
+printf("Concatenated string : %s\n", str1); 
+return 0;
 }

@@ -1,26 +1,26 @@
-// To write a C program to find the factorial of a given number using a user-defined function.
+/*To write a C program to accept a string from the user and, without using any built-in string functions, find the
+length of the string and display the string in reverse order.*/
 
 #include <stdio.h>
-
-long factorial(int n);
 int main()
 {
-    int num;
-    long result;
-    printf("Enter a number: ");
-    scanf("%d", &num);
-    result = factorial(num);
-    printf("Factorial of %d = %ld\n", num, result);
-    return 0;
-}
+    char str[100];
+    int length = 0, i;
+    printf("Enter a string: ");
+    scanf("%s", str);
+    // Find length without strlen()
+    while (str[length] != '\0')
+    {
+        length++;
+    }
+    printf("Length of the string = %d\n", length);
+    // Reverse the string without strrev()
+    printf("Reversed string = ");
+    for (i = length - 1; i >= 0; i--)
+    {
+        printf("%c", str[i]);
+    }
 
-long factorial(int n)
-{
-    long fact = 1;
-    int i;
-        for (i = 1; i <= n; i++)
-        {
-        fact = fact * i;
-        }
-    return fact;
+    printf("\n");
+    return 0;
 }
