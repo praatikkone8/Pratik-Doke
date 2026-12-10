@@ -1,26 +1,41 @@
-/*To write a C program to accept a string from the user and, without using any built-in string functions, find the
-length of the string and display the string in reverse order.*/
+/*To write a C program to create a file, store the details of a student (Roll No., Name, and Marks), and display
+the stored data.*/
 
 #include <stdio.h>
 int main()
 {
-    char str[100];
-    int length = 0, i;
-    printf("Enter a string: ");
-    scanf("%s", str);
-    // Find length without strlen()
-    while (str[length] != '\0')
+    FILE *fp;
+    int rollNo;
+    char name[50];
+    float marks;
+    // Writing to the file
+    fp = fopen("student.txt", "w");
+    if (fp == NULL)
     {
-        length++;
+        printf("Error opening file for writing!\n");
+        return 1;
     }
-    printf("Length of the string = %d\n", length);
-    // Reverse the string without strrev()
-    printf("Reversed string = ");
-    for (i = length - 1; i >= 0; i--)
+    printf("Enter Roll No: ");
+    scanf("%d", &rollNo);
+    printf("Enter Name: ");
+    scanf("%s", name);
+    printf("Enter Marks: ");
+    scanf("%f", &marks);
+    fprintf(fp, "%d %s %.2f\n", rollNo, name, marks);
+    fclose(fp);
+    printf("\nStudent details saved to file successfully.\n");
+    // Reading from the file
+    fp = fopen("student.txt", "r");
+    if (fp == NULL)
     {
-        printf("%c", str[i]);
+        printf("Error opening file for reading!\n");
+        return 1;
     }
-
-    printf("\n");
+    fscanf(fp, "%d %s %f", &rollNo, name, &marks);
+    fclose(fp);
+    printf("\n--- Data Read From File ---\n");
+    printf("Roll No : %d\n", rollNo);
+    printf("Name    : %s\n", name);
+    printf("Marks   : %.2f\n", marks);
     return 0;
 }

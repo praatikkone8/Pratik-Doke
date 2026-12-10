@@ -1,36 +1,21 @@
-/*To write a C program to accept the details of N employees using an array of structures and display the stored
-employee information.*/
+// To write a C program to exchange the values of two variables using call by reference.
 
 #include <stdio.h>
-struct Employee
+// Function using call by reference
+void swap(int *a, int *b)
 {
-    int empId;
-    char name[50];
-    float salary;
-};
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+}
 int main()
 {
-    struct Employee emp[50];
-    int n, i;
-    printf("Enter number of employees: ");
-    scanf("%d", &n);
-    for (i = 0; i < n; i++)
-    {
-        printf("\nEnter details of employee %d:\n", i + 1);
-        printf("Employee ID: ");
-        scanf("%d", &emp[i].empId);
-        printf("Name: ");
-        scanf("%s", emp[i].name);
-        printf("Salary: ");
-        scanf("%f", &emp[i].salary);
-    }
-    printf("\n--- Employee Details ---\n");
-    for (i = 0; i < n; i++)
-    {
-        printf("\nEmployee %d:\n", i + 1);
-        printf("ID     : %d\n", emp[i].empId);
-        printf("Name   : %s\n", emp[i].name);
-        printf("Salary : %.2f\n", emp[i].salary);
-    }
+    int x, y;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+    printf("\nBefore swapping: x = %d, y = %d\n", x, y);
+    swap(&x, &y); // passing addresses of x and y
+    printf("After swapping: x = %d, y = %d\n", x, y);
     return 0;
 }

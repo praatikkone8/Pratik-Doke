@@ -1,29 +1,23 @@
-/*To write a C program to define a union containing an integer, a float, and a character, and demonstrate how
-memory is shared among its members.*/
+/*To write a C program to declare a double pointer and display the values stored in the variable, pointer, and
+double pointer. */
 
 #include <stdio.h>
-union Data
-{
-    int i;
-    float f;
-    char c;
-};
 int main()
 {
-    union Data data;
-    printf("Size of union Data = %lu bytes\n", sizeof(data));
-    data.i = 65;
-    printf("\nAfter assigning data.i = 65:\n");
-    printf("data.i = %d\n", data.i);
-    data.f = 3.14f;
-    printf("\nAfter assigning data.f = 3.14 (data.i is now overwritten):\n");
-    printf("data.f = %.2f\n", data.f);
-    printf("data.i (corrupted) = %d\n", data.i);
-
-    data.c = 'A';
-    printf("\nAfter assigning data.c = 'A' (data.f is now overwritten):\n");
-    printf("data.c = %c\n", data.c);
-    printf("data.f (corrupted) = %.2f\n", data.f);
-    printf("\nAll members share the same memory address: %p\n", (void *)&data);
+    int num;
+    int *ptr;
+    int **pptr;
+    printf("Enter an integer value: ");
+    scanf("%d", &num);
+    ptr = &num;  // ptr holds the address of num
+    pptr = &ptr; // pptr holds the address of ptr
+    printf("\nValue of num (direct)        = %d\n", num);
+    printf("Value of num via ptr (*ptr)  = %d\n", *ptr);
+    printf("Value of num via pptr (**pptr) = %d\n", **pptr);
+    printf("\nAddress of num          = %p\n", (void *)&num);
+    printf("Value stored in ptr     = %p\n", (void *)ptr);
+    printf("Value stored in pptr (*pptr) = %p\n", (void *)*pptr);
+    printf("Address of ptr (&ptr)   = %p\n", (void *)&ptr);
+    printf("Value stored in pptr itself = %p\n", (void *)pptr);
     return 0;
 }
